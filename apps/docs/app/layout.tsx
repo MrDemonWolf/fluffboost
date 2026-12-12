@@ -8,7 +8,7 @@ import type { ReactNode } from "react";
 import { RootProvider } from "fumadocs-ui/provider/next";
 import { Fraunces, Nunito, JetBrains_Mono } from "next/font/google";
 import StaticSearchDialog from "@/components/search-dialog";
-import { site } from "@/lib/site";
+import { site, withBasePath } from "@/lib/site";
 // The repo-root banner doubles as the social preview image.
 import banner from "../../../banner.jpg";
 
@@ -57,6 +57,14 @@ export const metadata: Metadata = {
     }],
   },
   twitter: { card: "summary_large_image" },
+  // Setting `icons` here stops Next from adding app/icon.svg's link on its own,
+  // so the favicon is listed again (app/icon.svg is still served at /icon.svg).
+  // public/apple-touch-icon.png is app/icon.svg at 180x180, flattened onto the
+  // honey brand fill so iOS home-screen icons get no black corners.
+  icons: {
+    icon: { url: withBasePath("/icon.svg"), type: "image/svg+xml", sizes: "any" },
+    apple: withBasePath("/apple-touch-icon.png"),
+  },
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
