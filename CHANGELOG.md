@@ -78,6 +78,8 @@ documentation remediation. No release has been tagged yet.
 - Marketing site and documentation at
   <https://mrdemonwolf.github.io/fluffboost/>, with a sitemap, per-page
   canonical and social metadata, a branded 404 page and accessibility fixes.
+- The website serves a 180x180 `/apple-touch-icon.png`, so iOS home-screen
+  bookmarks show the paw icon.
 - Reproducible Remotion brand animations in `apps/motion`, verified in CI.
 - Bot end-to-end tests against real PostgreSQL, and browser end-to-end tests
   of the static site.
